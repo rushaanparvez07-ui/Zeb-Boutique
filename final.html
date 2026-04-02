@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zeb Boutique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: linear-gradient(to bottom, #F5F5DC, #FAF6F0);
+    }
+
+    nav {
+      height: 65px;
+    }
+
+    #nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #EAA55A;
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
+      position: absolute;
+      left: 50%;
+    }
+    #nav-logo.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    #hero-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 4rem;
+      background: linear-gradient(90deg, #EAA55A, #FFD58A, #EAA55A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      opacity: 1;
+      transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .nav-icon {
+      color: #EAA55A;
+      transition: transform 0.3s ease;
+    }
+    .nav-icon:hover { transform: scale(1.2); }
+
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop { animation: pop 0.6s ease-out; }
+  </style>
+</head>
+<body class="text-gray-900">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 bg-[#133434]/95 backdrop-blur-sm shadow-md">
+  <div class="relative max-w-7xl mx-auto flex justify-between items-center h-full px-6">
+
+    <!-- ✅ Left Logo -->
+    <div class="flex items-center">
+      <img src="C:\zeb\zeb-logo.png" alt="Zeb Boutique Logo" class="h-12 w-auto">
+    </div>
+
+    <!-- ✅ Center Brand -->
+    <div id="nav-logo">ZEB BOUTIQUE</div>
+
+    <!-- ✅ Right Icons -->
+    <div class="flex items-center space-x-6 text-lg">
+      <a href="#home" title="Home"><i data-lucide="home" class="w-6 h-6 nav-icon"></i></a>
+      <a href="#catalogue" title="Catalogue"><i data-lucide="shopping-bag" class="w-6 h-6 nav-icon"></i></a>
+      <a href="#about" title="About"><i data-lucide="user" class="w-6 h-6 nav-icon"></i></a>
+      <a href="#contact" title="Contact"><i data-lucide="phone" class="w-6 h-6 nav-icon"></i></a>
+      <a href="#cart" title="Cart" class="flex items-center">
+        <i data-lucide="shopping-cart" class="w-6 h-6 nav-icon"></i>
+        <span id="cart-counter" class="ml-1 text-sm text-[#EAA55A]">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="relative h-screen w-full flex items-center justify-center">
+  <div class="absolute inset-0">
+    <img src="snip2.png" alt="Zeb Boutique Background" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-[#133434]/40"></div>
+  </div>
+  <div class="relative z-10 text-center">
+    <h1 id="hero-brand" class="text-6xl md:text-8xl">ZEB BOUTIQUE</h1>
+    <p class="mt-6 text-xl md:text-2xl text-[#FAF6F0]">Luxury Fashion · Timeless Elegance</p>
+  </div>
+</section>
+
+<!-- Catalogue Section -->
+<section id="catalogue" class="max-w-6xl mx-auto py-20 px-6">
+  <h2 class="text-4xl font-bold mb-10 text-center text-[#133434]">Our Catalogues</h2>
+  
+  <!-- Category Slider -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      
+      <!-- Party Wear Suits -->
+      <div class="swiper-slide flex flex-col items-center">
+        <img src="party-wear.jpg" alt="Party Wear Suits" class="h-80 w-full object-cover rounded-2xl shadow-lg">
+        <p class="mt-4 text-xl font-semibold text-[#133434]">Party Wear Suits</p>
+      </div>
+
+      <!-- Casual/Daily Wear -->
+      <div class="swiper-slide flex flex-col items-center">
+        <img src="casual-wear.jpg" alt="Casual/Daily Wear" class="h-80 w-full object-cover rounded-2xl shadow-lg">
+        <p class="mt-4 text-xl font-semibold text-[#133434]">Casual/Daily Wear</p>
+      </div>
+
+      <!-- Ethnic -->
+      <div class="swiper-slide flex flex-col items-center">
+        <img src="ethnic.jpg" alt="Ethnic Wear" class="h-80 w-full object-cover rounded-2xl shadow-lg">
+        <p class="mt-4 text-xl font-semibold text-[#133434]">Ethnic Wear</p>
+      </div>
+
+      <!-- Wedding Wear -->
+      <div class="swiper-slide flex flex-col items-center">
+        <img src="wedding-wear.jpg" alt="Wedding Wear" class="h-80 w-full object-cover rounded-2xl shadow-lg">
+        <p class="mt-4 text-xl font-semibold text-[#133434]">Wedding Wear</p>
+      </div>
+
+    </div>
+    
+    <!-- Swiper Controls -->
+    <div class="swiper-pagination mt-6"></div>
+    <div class="swiper-button-next text-[#EAA55A]"></div>
+    <div class="swiper-button-prev text-[#EAA55A]"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="bg-[#2E4F4F]/20 py-20 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-6 text-[#133434]">About Us</h2>
+    <p class="text-lg text-gray-700 leading-relaxed">
+      At <strong class="text-[#EAA55A]">Zeb Boutique</strong>, we believe fashion is more than clothes – it’s your identity.
+      With exquisite tailoring, premium fabrics, and ready-to-wear collections, we bring you timeless elegance for every occasion.
+    </p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-6 text-[#133434]">Contact Us</h2>
+    
+    <!-- Address -->
+    <p class="text-lg mb-4">
+      📍 Shop No 7, K P Tower 6, Near, Diamond Bakery Ln, Fatima Nagar, Pune, Maharashtra 411013
+    </p>
+    
+    <!-- ✅ Instagram -->
+    <p class="text-lg mb-4 flex justify-center items-center space-x-2">
+      <i data-lucide="instagram" class="w-6 h-6 text-[#EAA55A]"></i>
+      <a href="https://instagram.com/zeb__boutique" target="_blank" class="hover:underline">zeb__boutique</a>
+    </p>
+
+    <!-- Email -->
+    <p class="text-lg mb-8">📧 Email: admin@zebboutique.in</p>
+
+    <!-- ✅ Embedded Google Map -->
+    <div class="w-full h-96 rounded-2xl overflow-hidden shadow-lg">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.206182886407!2d73.90396237496243!3d18.570548982533917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c12f48b8b2a9%3A0x8fef52dbf2b12af2!2sFatima%20Nagar%2C%20Pune%2C%20Maharashtra%20411013!5e0!3m2!1sen!2sin!4v1694000000000!5m2!1sen!2sin" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const heroBrand = document.getElementById('hero-brand');
+  const navLogo = document.getElementById('nav-logo');
+
+  window.addEventListener('scroll', function() {
+    const heroBottom = document.getElementById('home').getBoundingClientRect().bottom;
+    if(heroBottom <= 100){
+      heroBrand.style.opacity = "0";
+      heroBrand.style.transform = "translateY(-20px)";
+      navLogo.classList.add("visible");
+    } else {
+      heroBrand.style.opacity = "1";
+      heroBrand.style.transform = "translateY(0)";
+      navLogo.classList.remove("visible");
+    }
+  });
+
+  lucide.createIcons();
+
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 3,
+    spaceBetween: 30,
+    loop: true,
+    centeredSlides: true,
+    autoplay: { delay: 2500, disableOnInteraction: false },
+    pagination: { el: ".swiper-pagination", clickable: true },
+    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+    breakpoints: { 1024:{slidesPerView:3}, 768:{slidesPerView:2}, 0:{slidesPerView:1} }
+  });
+
+  // Cart counter
+  let cartCount = 0;
+  const cartCounter = document.getElementById('cart-counter');
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.includes('ADD TO CART')) {
+      btn.addEventListener('click', function() {
+        cartCount++;
+        cartCounter.textContent = cartCount;
+        this.textContent = 'ADDED!';
+        this.classList.add('bg-green-500');
+        setTimeout(() => { this.textContent = 'ADD TO CART'; this.classList.remove('bg-green-500'); }, 1500);
+      });
+    }
+  });
+</script>
+</body>
+</html>
